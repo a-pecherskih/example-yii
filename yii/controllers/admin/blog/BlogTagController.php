@@ -15,7 +15,6 @@ use app\apps\Infrastructure\View\SearchModel\Blog\BlogTagSearchModel;
 use yii\db\IntegrityException;
 use yii\filters\AccessControl;
 use yii\web\Controller;
-use yii\web\Response;
 
 class BlogTagController extends Controller
 {
@@ -66,27 +65,14 @@ class BlogTagController extends Controller
 
             if ($success) {
                 \Yii::$app->session->setFlash('success', 'Тег успешно создана!');
-
-                if (\Yii::$app->request->isAjax) {
-                    \Yii::$app->response->format = Response::FORMAT_JSON;
-                    return [
-                        'success' => true
-                    ];
-                } else {
-                    return $this->redirect('/admin/blog/blog-tag');
-                }
-            }
-
-            if ($success && \Yii::$app->request->isAjax) {
-                \Yii::$app->response->format = Response::FORMAT_JSON;
-                return [
-                    'success' => true
-                ];
+                return $this->redirect('/admin/blog/blog-tag');
             }
 
         }
 
-        return $this->returnView($form);
+        return $this->render('form', [
+            'model' => $form,
+        ]);
     }
 
     public function actionUpdate($id)
@@ -100,27 +86,14 @@ class BlogTagController extends Controller
 
             if ($success) {
                 \Yii::$app->session->setFlash('success', 'Тег успешно обновлен!');
-
-                if (\Yii::$app->request->isAjax) {
-                    \Yii::$app->response->format = Response::FORMAT_JSON;
-                    return [
-                        'success' => true
-                    ];
-                } else {
-                    return $this->redirect('/admin/blog/blog-tag');
-                }
-            }
-
-            if ($success && \Yii::$app->request->isAjax) {
-                \Yii::$app->response->format = Response::FORMAT_JSON;
-                return [
-                    'success' => true
-                ];
+                return $this->redirect('/admin/blog/blog-tag');
             }
 
         }
 
-        return $this->returnView($form);
+        return $this->render('form', [
+            'model' => $form,
+        ]);
     }
 
     public function actionDelete($id)
@@ -128,14 +101,6 @@ class BlogTagController extends Controller
         ($this->deleteBlogTagUseCase)(new DeleteBlogTagRequest($id));
 
         \Yii::$app->session->setFlash('success', 'Тег с ID ' . $id . ' успешно удалена');
-
-        if (\Yii::$app->request->isAjax) {
-            \Yii::$app->response->format = Response::FORMAT_JSON;
-            return [
-                'success' => true
-            ];
-        }
-
         return $this->redirect('/admin/blog/blog-tag');
     }
 
@@ -180,18 +145,5 @@ class BlogTagController extends Controller
         }
 
         return true;
-    }
-
-    private function returnView(BlogTagForm $form)
-    {
-        if (\Yii::$app->request->isAjax) {
-            return $this->renderAjax('form', [
-                'model' => $form,
-            ]);
-        } else {
-            return $this->render('form', [
-                'model' => $form,
-            ]);
-        }
     }
 }

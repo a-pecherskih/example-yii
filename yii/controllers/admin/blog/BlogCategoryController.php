@@ -64,27 +64,13 @@ class BlogCategoryController extends Controller
 
             if ($success) {
                 \Yii::$app->session->setFlash('success', 'Категория успешно создана!');
-
-                if (\Yii::$app->request->isAjax) {
-                    \Yii::$app->response->format = Response::FORMAT_JSON;
-                    return [
-                        'success' => true
-                    ];
-                } else {
-                    return $this->redirect('/admin/blog/blog-category');
-                }
+                return $this->redirect('/admin/blog/blog-category');
             }
-
-            if ($success && \Yii::$app->request->isAjax) {
-                \Yii::$app->response->format = Response::FORMAT_JSON;
-                return [
-                    'success' => true
-                ];
-            }
-
         }
 
-        return $this->returnView($form);
+        return $this->render('form', [
+            'model' => $form,
+        ]);
     }
 
     public function actionUpdate($id)
@@ -98,27 +84,13 @@ class BlogCategoryController extends Controller
 
             if ($success) {
                 \Yii::$app->session->setFlash('success', 'Категория успешно обновлена!');
-
-                if (\Yii::$app->request->isAjax) {
-                    \Yii::$app->response->format = Response::FORMAT_JSON;
-                    return [
-                        'success' => true
-                    ];
-                } else {
-                    return $this->redirect('/admin/blog/blog-category');
-                }
+                return $this->redirect('/admin/blog/blog-category');
             }
-
-            if ($success && \Yii::$app->request->isAjax) {
-                \Yii::$app->response->format = Response::FORMAT_JSON;
-                return [
-                    'success' => true
-                ];
-            }
-
         }
 
-        return $this->returnView($form);
+        return $this->render('form', [
+            'model' => $form,
+        ]);
     }
 
     public function actionDelete($id)
@@ -126,14 +98,6 @@ class BlogCategoryController extends Controller
         ($this->deleteBlogCategoryUseCase)(new DeleteBlogCategoryRequest($id));
 
         \Yii::$app->session->setFlash('success', 'Категория с ID ' . $id . ' успешно удалена');
-
-        if (\Yii::$app->request->isAjax) {
-            \Yii::$app->response->format = Response::FORMAT_JSON;
-            return [
-                'success' => true
-            ];
-        }
-
         return $this->redirect('/admin/blog/blog-category');
     }
 
@@ -180,18 +144,5 @@ class BlogCategoryController extends Controller
         }
 
         return true;
-    }
-
-    private function returnView(BlogCategoryForm $form)
-    {
-        if (\Yii::$app->request->isAjax) {
-            return $this->renderAjax('form', [
-                'model' => $form,
-            ]);
-        } else {
-            return $this->render('form', [
-                'model' => $form,
-            ]);
-        }
     }
 }

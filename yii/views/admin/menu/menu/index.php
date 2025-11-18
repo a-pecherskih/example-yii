@@ -32,24 +32,8 @@ $treeJson = Json::encode($tree);
             <div id="tree_container"></div>
         </div>
     </div>
-<?php } ?>
 <?php
-
-/** @noinspection CssUnusedSymbol */
-$this->registerCss(<<<css
-    #tree_container {
-        border: 1px dotted gray;
-    }
-    
-        .select-category-widget {
-        margin-top:20px;
-    }
-
-    .select-category-widget--results {
-        margin-top:20px;
-    }
-css
-);
+}
 
 /** @noinspection JSUnresolvedFunction */
 /** @noinspection JSUnusedAssignment */

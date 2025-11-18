@@ -115,15 +115,6 @@ if ($hasRenderType) {
 <?php
 $form::end();
 
-
-echo \yii\bootstrap\Modal::class::widget([
-    'id' => 'grid-modal',
-    'size' => 'modal-lg',
-    'header' => '<h3 class="modal-title"></h3>'
-]);
-
-echo \kartik\dialog\Dialog::widget();
-
 /** @noinspection JSUnusedLocalSymbols */
 /** @noinspection ES6ConvertVarToLetConst */
 /** @noinspection EqualityComparisonWithCoercionJS */

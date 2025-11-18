@@ -67,27 +67,13 @@ class BlogController extends Controller
 
             if ($success) {
                 \Yii::$app->session->setFlash('success', 'Пост успешно создана!');
-
-                if (\Yii::$app->request->isAjax) {
-                    \Yii::$app->response->format = Response::FORMAT_JSON;
-                    return [
-                        'success' => true
-                    ];
-                } else {
-                    return $this->redirect('/admin/blog');
-                }
+                return $this->redirect('/admin/blog');
             }
-
-            if ($success && \Yii::$app->request->isAjax) {
-                \Yii::$app->response->format = Response::FORMAT_JSON;
-                return [
-                    'success' => true
-                ];
-            }
-
         }
 
-        return $this->returnView($form);
+        return $this->render('form', [
+            'model' => $form,
+        ]);
     }
 
     public function actionUpdate($id)
@@ -101,27 +87,13 @@ class BlogController extends Controller
 
             if ($success) {
                 \Yii::$app->session->setFlash('success', 'Пост успешно обновлен!');
-
-                if (\Yii::$app->request->isAjax) {
-                    \Yii::$app->response->format = Response::FORMAT_JSON;
-                    return [
-                        'success' => true
-                    ];
-                } else {
-                    return $this->redirect('/admin/blog');
-                }
+                return $this->redirect('/admin/blog');
             }
-
-            if ($success && \Yii::$app->request->isAjax) {
-                \Yii::$app->response->format = Response::FORMAT_JSON;
-                return [
-                    'success' => true
-                ];
-            }
-
         }
 
-        return $this->returnView($form);
+        return $this->render('form', [
+            'model' => $form,
+        ]);
     }
 
     public function actionDelete($id)
@@ -129,14 +101,6 @@ class BlogController extends Controller
         ($this->deleteBlogUseCase)(new DeleteBlogRequest($id));
 
         \Yii::$app->session->setFlash('success', 'Пост с ID ' . $id . ' успешно удалена');
-
-        if (\Yii::$app->request->isAjax) {
-            \Yii::$app->response->format = Response::FORMAT_JSON;
-            return [
-                'success' => true
-            ];
-        }
-
         return $this->redirect('/admin/blog');
     }
 
@@ -203,18 +167,5 @@ class BlogController extends Controller
         }
 
         return true;
-    }
-
-    private function returnView(BlogForm $form)
-    {
-        if (\Yii::$app->request->isAjax) {
-            return $this->renderAjax('form', [
-                'model' => $form,
-            ]);
-        } else {
-            return $this->render('form', [
-                'model' => $form,
-            ]);
-        }
     }
 }
